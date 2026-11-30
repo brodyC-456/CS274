@@ -11,6 +11,10 @@ class FileWriter {
         FileWriter(std::string name) {fd = open(name.c_str(), O_WRONLY | O_TRUNC | O_CREAT, 0666); if(fd == -1){throw std::runtime_error("error opening file");}}
         ~FileWriter(){close(fd);}
         void write(std::string data);
+        FileWriter(const FileWriter&) = delete;
+        FileWriter& operator=(const FileWriter&) = delete;
+        FileWriter(FileWriter&&) = delete;
+        FileWriter& operator=(const FileWriter&&) = delete;
 
 };
 
